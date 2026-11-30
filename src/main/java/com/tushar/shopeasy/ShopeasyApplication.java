@@ -11,11 +11,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ShopeasyApplication implements CommandLineRunner {
 
 
-	private OrderService orderService;
+	private final OrderService orderService;
 
-	private RefundService refundService;
+	private final RefundService refundService;
 
-	private ExchangeRateService exchangeRateService;
+	private final ExchangeRateService exchangeRateService;
 
     public ShopeasyApplication(OrderService orderService, RefundService refundService, ExchangeRateService exchangeRateService) {
         this.orderService = orderService;
@@ -33,7 +33,7 @@ public class ShopeasyApplication implements CommandLineRunner {
 		orderService.shop("Priya", "Watch");
 		double amount = exchangeRateService.toInr("USD",5);
 		orderService.placeOrder("Razor-1" , amount,"upi");
-		orderService.placeOrder("Razor-2" , 5.00,"stripeGateway");
+		orderService.placeOrder("Razor-2" , 5.00,"stripe");
 		try {
 			orderService.placeOrder("Razor-3" , 50.00,"paypal");
         } catch (IllegalArgumentException e) {

@@ -26,10 +26,10 @@ public class ExchangeRateService {
     }
 
     public double toInr(String currency, double amount) {
-        if(currency == null) {
-            throw new IllegalArgumentException("Provide Currency like USD, EUR etc");
+        Double exchangerate = rates.get(currency);
+        if(exchangerate == null) {
+            throw new IllegalArgumentException("Unknown currency: " + currency);
         }
-        double exchangerate = rates.get(currency);
         return amount * exchangerate;
     }
 }

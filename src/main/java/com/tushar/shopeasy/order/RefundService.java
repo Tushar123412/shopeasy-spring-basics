@@ -11,7 +11,7 @@ public class RefundService {
     private final PaymentGateway paymentGateway;
     private final NotificationService notificationService;
 
-    public RefundService(@Qualifier("stripeGateway") PaymentGateway paymentGateway, NotificationService notificationService) {
+    public RefundService(@Qualifier("stripe") PaymentGateway paymentGateway, NotificationService notificationService) {
         this.paymentGateway = paymentGateway;
         this.notificationService = notificationService;
     }

@@ -3,8 +3,7 @@ package com.tushar.shopeasy.payment;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
-@Component
-@Qualifier("stripeGateway")
+@Component("stripe")
 public class StripeGateway implements PaymentGateway {
     @Override
     public void pay(String orderId, double amount) {
