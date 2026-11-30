@@ -9,11 +9,10 @@ import java.util.Map;
 
 @Service
 public class ExchangeRateService {
-    private Map<String,Double> rates;
+    private Map<String, Double> rates;
 
     @PostConstruct
     public void loadRates() {
-//        System.out.println("Rates Loading");
         rates = new HashMap<>();
         rates.put("USD", 83.5);
         rates.put("EUR", 90.2);
@@ -27,7 +26,10 @@ public class ExchangeRateService {
     }
 
     public double toInr(String currency, double amount) {
+        if(currency == null) {
+            throw new IllegalArgumentException("Provide Currency like USD, EUR etc");
+        }
         double exchangerate = rates.get(currency);
-        return amount*exchangerate;
+        return amount * exchangerate;
     }
 }

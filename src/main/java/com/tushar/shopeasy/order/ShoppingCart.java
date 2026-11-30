@@ -21,6 +21,6 @@ public class ShoppingCart {
     }
 
     public List<String> getItems() {
-        return items;
+        return List.copyOf(items);
     }
 }

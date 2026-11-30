@@ -9,7 +9,7 @@ import java.time.Clock;
 public class AppConfig {
 
     @Bean
-    public Clock systemZone() {
-       return Clock.systemDefaultZone();
+    public Clock clock() {
+        return Clock.systemDefaultZone();
     }
 }
