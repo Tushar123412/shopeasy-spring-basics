@@ -32,16 +32,16 @@ public class ShopeasyApplication implements CommandLineRunner {
 		orderService.shop("Rahul", "Shoes");
 		orderService.shop("Priya", "Watch");
 		double amount = exchangeRateService.toInr("USD",5);
-		orderService.placeOrder("Razor-1" , amount,"upi");
-		orderService.placeOrder("Razor-2" , 5.00,"stripe");
+		orderService.placeOrder("ORD-1" , amount,"upi");
+		orderService.placeOrder("ORD-2" , 5.00,"stripe");
 		try {
-			orderService.placeOrder("Razor-3" , 50.00,"paypal");
+			orderService.placeOrder("ORD-3" , 50.00,"paypal");
         } catch (IllegalArgumentException e) {
 			System.out.println("Order Failed : " + e.getMessage());
 		}
 
 
 
-		refundService.refund("Strip-1" , 50.00);
+		refundService.refund("ORD-1" , 50.00);
 	}
 }

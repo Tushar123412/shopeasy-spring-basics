@@ -8,6 +8,6 @@ import org.springframework.stereotype.Component;
 public class EmailNotification implements NotificationService {
     @Override
     public void notify(String orderId) {
-        System.out.println("Email Notification send for Order Id : " + orderId);
+        System.out.println("Email Notification sent for Order Id : " + orderId);
     }
 }

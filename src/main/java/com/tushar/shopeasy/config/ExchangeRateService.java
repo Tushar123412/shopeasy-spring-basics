@@ -22,7 +22,7 @@ public class ExchangeRateService {
     @PreDestroy
     public void clearRates() {
         rates.clear();
-        System.out.println("Rates cache clear");
+        System.out.println("Rates Cache Cleared");
     }
 
     public double toInr(String currency, double amount) {

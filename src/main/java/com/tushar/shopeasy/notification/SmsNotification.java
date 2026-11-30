@@ -8,6 +8,6 @@ import org.springframework.stereotype.Component;
 public class SmsNotification implements NotificationService{
     @Override
     public void notify(String orderId) {
-        System.out.println("SMS Notification send for Order Id : " + orderId);
+        System.out.println("SMS Notification sent for Order Id : " + orderId);
     }
 }
